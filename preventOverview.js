@@ -15,7 +15,7 @@ let aiModeTab = null;
 
 const observer = new MutationObserver(() => {
   // Handles Google LLM snippets
-  const headings = document.querySelectorAll("h1, h2");
+  const headings = document.querySelectorAll("h1, h2, h3, [role='heading']");
 
   // Search for the hidden AI label to find the correct container to hide
   for (const heading of headings) {
@@ -30,8 +30,12 @@ const observer = new MutationObserver(() => {
   if (hiddenAiLabel) {
     // Find the upper level div which acts as the parent container and hide that
     // This ensures the padding on the page is unaffected
-    const container = hiddenAiLabel.parentNode.parentNode.parentNode;
+    const container =
+      hiddenAiLabel.closest("div[jscontroller]").parentNode.parentNode
+        .parentNode || hiddenAiLabel.closest("#llm-snippet");
     container.style.display = "none";
+
+    console.log("Contaienr with AI overview snippet hidden");
   }
 
   // Handles Brave Browser LLM snippets
